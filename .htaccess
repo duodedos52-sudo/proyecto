@@ -1,0 +1,13 @@
+# =====================================================================
+# Hostinger / hosting compartido
+# Redirige TODAS las peticiones hacia la carpeta public/ de Laravel.
+# Así puedes subir el proyecto completo dentro de public_html y el sitio
+# se sirve desde public/index.php sin tener que mover archivos.
+# =====================================================================
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # No reescribir si el archivo o carpeta ya existe en public/
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

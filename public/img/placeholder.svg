@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <rect width="200" height="200" fill="#f0f0f2"/>
+  <g fill="none" stroke="#c7c7cc" stroke-width="4">
+    <rect x="50" y="55" width="100" height="90" rx="10"/>
+    <circle cx="78" cy="85" r="11"/>
+    <path d="M58 138 L92 104 L116 128 L132 114 L142 124"/>
+  </g>
+  <text x="100" y="172" font-family="-apple-system,Segoe UI,sans-serif" font-size="13" fill="#a1a1a6" text-anchor="middle">Sin imagen</text>
+</svg>

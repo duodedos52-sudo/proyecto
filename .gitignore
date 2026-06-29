@@ -12,3 +12,7 @@ npm-debug.log
 yarn-error.log
 /.idea
 /.vscode
+
+# Imágenes de productos subidas en runtime (se conserva la carpeta con .gitkeep)
+/public/uploads/products/*
+!/public/uploads/products/.gitkeep
