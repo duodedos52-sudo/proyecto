@@ -29,7 +29,7 @@
                 <input type="password" id="password" name="password" placeholder="••••••••" required>
             </div>
             <label class="flex gap" style="font-size:13.5px;color:var(--ink-soft);margin-bottom:18px;">
-                <input type="checkbox" name="remember" style="width:auto;"> Mantener sesión iniciada
+                <input type="checkbox" name="recordar" style="width:auto;"> Mantener sesión iniciada
             </label>
             <button type="submit" class="btn btn-primary btn-block btn-lg">Entrar</button>
         </form>

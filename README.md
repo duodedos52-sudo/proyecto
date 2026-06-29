@@ -23,7 +23,7 @@ Construido con **Laravel 9 + MariaDB** y un diseño limpio inspirado en Apple.
 
 - Motor: **MariaDB / MySQL** (incluido en XAMPP).
 - Nombre: `pos_extra`
-- Tablas: `users`, `categories`, `products`, `sales`, `sale_items`.
+- Tablas: `usuarios`, `categorias`, `productos`, `ventas`, `detalle_ventas`.
 - Diagrama entidad–relación: [`docs/diagrama-entidad-relacion.svg`](docs/diagrama-entidad-relacion.svg)
 - Esquema SQL (para MySQL Workbench): [`docs/esquema-pos_extra.sql`](docs/esquema-pos_extra.sql)
 
@@ -98,11 +98,14 @@ Este proyecto ya está preparado para eso:
 ## 🧱 Estructura técnica
 
 ```
-app/Http/Controllers/   → LoginController, ProductController, SaleController, Dashboard
-app/Models/             → Product, Category, Sale, SaleItem
-database/migrations/    → esquema de las tablas
-resources/views/        → vistas Blade (layout, auth, productos, ventas)
-public/css/app.css      → diseño tipo Apple
-public/uploads/products → imágenes de productos
-docs/                   → diagrama ER y esquema SQL
+app/Http/Controllers/    → AutenticacionController, ProductoController, VentaController, PanelController
+app/Models/              → Producto, Categoria, Venta, DetalleVenta, Usuario
+database/migrations/     → esquema de las tablas (en español)
+resources/views/         → vistas Blade (plantilla, ingreso, productos, ventas)
+public/css/app.css       → diseño tipo Apple
+public/uploads/productos → imágenes de productos
+docs/                    → diagrama ER y esquema SQL
 ```
+
+> **Nota:** toda la base de datos y el código (clases, columnas, rutas y variables)
+> están en español. El usuario se autentica con la columna `contrasena`.

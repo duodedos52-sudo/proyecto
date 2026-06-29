@@ -3,9 +3,8 @@
   <text x="40" y="46" font-size="26" font-weight="700" fill="#1d1d1f">Diagrama Entidad–Relación · POS Extra</text>
   <text x="40" y="72" font-size="14" fill="#6e6e73">Base de datos: pos_extra (MariaDB / MySQL)</text>
 
-  <!-- estilos de entidad -->
   <style>
-    .ent { fill:#ffffff; stroke:#d2d2d7; stroke-width:1.5; rx:14; }
+    .ent { fill:#ffffff; stroke:#d2d2d7; stroke-width:1.5; }
     .hdr { font-size:15px; font-weight:700; fill:#ffffff; }
     .pk  { font-size:12.5px; font-weight:700; fill:#1d1d1f; }
     .fk  { font-size:12.5px; fill:#0071e3; font-weight:600; }
@@ -14,95 +13,91 @@
     .card{ font-size:12px; fill:#6e6e73; }
   </style>
 
-  <!-- USERS -->
+  <!-- USUARIOS -->
   <g>
     <rect class="ent" x="60" y="120" width="220" height="120" rx="14"/>
     <rect x="60" y="120" width="220" height="32" rx="14" fill="#5856d6"/>
     <rect x="60" y="138" width="220" height="14" fill="#5856d6"/>
-    <text class="hdr" x="74" y="141">users</text>
+    <text class="hdr" x="74" y="141">usuarios</text>
     <text class="pk"  x="74" y="174">🔑 id  BIGINT PK</text>
-    <text class="col" x="74" y="194">name  VARCHAR</text>
+    <text class="col" x="74" y="194">nombre  VARCHAR</text>
     <text class="col" x="74" y="214">email  VARCHAR UNIQUE</text>
-    <text class="col" x="74" y="234">password  VARCHAR</text>
+    <text class="col" x="74" y="234">contrasena  VARCHAR</text>
   </g>
 
-  <!-- CATEGORIES -->
+  <!-- CATEGORIAS -->
   <g>
     <rect class="ent" x="60" y="430" width="220" height="104" rx="14"/>
     <rect x="60" y="430" width="220" height="32" rx="14" fill="#34c759"/>
     <rect x="60" y="448" width="220" height="14" fill="#34c759"/>
-    <text class="hdr" x="74" y="451">categories</text>
+    <text class="hdr" x="74" y="451">categorias</text>
     <text class="pk"  x="74" y="484">🔑 id  BIGINT PK</text>
-    <text class="col" x="74" y="504">name  VARCHAR UNIQUE</text>
-    <text class="col" x="74" y="524">description  VARCHAR</text>
+    <text class="col" x="74" y="504">nombre  VARCHAR UNIQUE</text>
+    <text class="col" x="74" y="524">descripcion  VARCHAR</text>
   </g>
 
-  <!-- PRODUCTS -->
+  <!-- PRODUCTOS -->
   <g>
     <rect class="ent" x="430" y="380" width="240" height="204" rx="14"/>
     <rect x="430" y="380" width="240" height="32" rx="14" fill="#0071e3"/>
     <rect x="430" y="398" width="240" height="14" fill="#0071e3"/>
-    <text class="hdr" x="444" y="401">products</text>
+    <text class="hdr" x="444" y="401">productos</text>
     <text class="pk"  x="444" y="434">🔑 id  BIGINT PK</text>
-    <text class="col" x="444" y="454">code  VARCHAR UNIQUE</text>
-    <text class="col" x="444" y="474">name  VARCHAR</text>
-    <text class="col" x="444" y="494">description  TEXT</text>
-    <text class="col" x="444" y="514">price  DECIMAL(10,2)</text>
-    <text class="col" x="444" y="534">stock  INT</text>
-    <text class="col" x="444" y="554">image  VARCHAR</text>
-    <text class="fk"  x="444" y="574">🔗 category_id  FK</text>
+    <text class="col" x="444" y="454">codigo  VARCHAR UNIQUE</text>
+    <text class="col" x="444" y="474">nombre  VARCHAR</text>
+    <text class="col" x="444" y="494">descripcion  TEXT</text>
+    <text class="col" x="444" y="514">precio  DECIMAL(10,2)</text>
+    <text class="col" x="444" y="534">existencias  INT</text>
+    <text class="col" x="444" y="554">imagen  VARCHAR</text>
+    <text class="fk"  x="444" y="574">🔗 categoria_id  FK</text>
   </g>
 
-  <!-- SALES -->
+  <!-- VENTAS -->
   <g>
     <rect class="ent" x="820" y="120" width="240" height="184" rx="14"/>
     <rect x="820" y="120" width="240" height="32" rx="14" fill="#ff9f0a"/>
     <rect x="820" y="138" width="240" height="14" fill="#ff9f0a"/>
-    <text class="hdr" x="834" y="141">sales</text>
+    <text class="hdr" x="834" y="141">ventas</text>
     <text class="pk"  x="834" y="174">🔑 id  BIGINT PK</text>
     <text class="col" x="834" y="194">folio  VARCHAR UNIQUE</text>
-    <text class="fk"  x="834" y="214">🔗 user_id  FK</text>
-    <text class="col" x="834" y="234">customer  VARCHAR</text>
-    <text class="col" x="834" y="254">subtotal / tax / total</text>
-    <text class="col" x="834" y="274">payment_method  VARCHAR</text>
+    <text class="fk"  x="834" y="214">🔗 usuario_id  FK</text>
+    <text class="col" x="834" y="234">cliente  VARCHAR</text>
+    <text class="col" x="834" y="254">subtotal / impuesto / total</text>
+    <text class="col" x="834" y="274">metodo_pago  VARCHAR</text>
     <text class="col" x="834" y="294">created_at  TIMESTAMP</text>
   </g>
 
-  <!-- SALE_ITEMS -->
+  <!-- DETALLE_VENTAS -->
   <g>
     <rect class="ent" x="820" y="420" width="240" height="184" rx="14"/>
     <rect x="820" y="420" width="240" height="32" rx="14" fill="#ff3b30"/>
     <rect x="820" y="438" width="240" height="14" fill="#ff3b30"/>
-    <text class="hdr" x="834" y="441">sale_items</text>
+    <text class="hdr" x="834" y="441">detalle_ventas</text>
     <text class="pk"  x="834" y="474">🔑 id  BIGINT PK</text>
-    <text class="fk"  x="834" y="494">🔗 sale_id  FK</text>
-    <text class="fk"  x="834" y="514">🔗 product_id  FK</text>
-    <text class="col" x="834" y="534">product_name  VARCHAR</text>
-    <text class="col" x="834" y="554">quantity  INT</text>
-    <text class="col" x="834" y="574">unit_price  DECIMAL</text>
+    <text class="fk"  x="834" y="494">🔗 venta_id  FK</text>
+    <text class="fk"  x="834" y="514">🔗 producto_id  FK</text>
+    <text class="col" x="834" y="534">nombre_producto  VARCHAR</text>
+    <text class="col" x="834" y="554">cantidad  INT</text>
+    <text class="col" x="834" y="574">precio_unitario  DECIMAL</text>
     <text class="col" x="834" y="594">subtotal  DECIMAL</text>
   </g>
 
   <!-- Relaciones -->
-  <!-- users 1 - N sales -->
   <path class="rel" d="M280 175 C 520 175, 600 175, 820 200"/>
   <text class="card" x="300" y="166">1</text>
   <text class="card" x="788" y="196">N</text>
 
-  <!-- categories 1 - N products -->
   <path class="rel" d="M280 488 C 340 500, 380 540, 430 560"/>
   <text class="card" x="296" y="498">1</text>
   <text class="card" x="405" y="556">N</text>
 
-  <!-- sales 1 - N sale_items -->
   <path class="rel" d="M940 304 L 940 420"/>
   <text class="card" x="948" y="324">1</text>
   <text class="card" x="948" y="412">N</text>
 
-  <!-- products 1 - N sale_items -->
   <path class="rel" d="M670 470 C 740 470, 770 500, 820 505"/>
   <text class="card" x="690" y="462">1</text>
   <text class="card" x="800" y="503">N</text>
 
-  <text x="40" y="730" font-size="13" fill="#6e6e73">Relaciones:  users 1–N sales   ·   categories 1–N products   ·   sales 1–N sale_items   ·   products 1–N sale_items</text>
+  <text x="40" y="730" font-size="13" fill="#6e6e73">Relaciones:  usuarios 1–N ventas   ·   categorias 1–N productos   ·   ventas 1–N detalle_ventas   ·   productos 1–N detalle_ventas</text>
 </svg>
