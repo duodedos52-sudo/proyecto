@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use App\Models\Category;
-use App\Models\Product;
-use App\Models\User;
+use App\Models\Categoria;
+use App\Models\Producto;
+use App\Models\Usuario;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -13,35 +13,35 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         // Usuario de acceso
-        User::updateOrCreate(
+        Usuario::updateOrCreate(
             ['email' => 'admin@pos.com'],
-            ['name' => 'Administrador', 'password' => Hash::make('password')]
+            ['nombre' => 'Administrador', 'contrasena' => Hash::make('password')]
         );
 
         // Categorías
-        $bebidas   = Category::firstOrCreate(['name' => 'Bebidas'], ['description' => 'Refrescos, agua y jugos']);
-        $snacks    = Category::firstOrCreate(['name' => 'Snacks'], ['description' => 'Frituras y dulces']);
-        $abarrotes = Category::firstOrCreate(['name' => 'Abarrotes'], ['description' => 'Productos básicos']);
-        $limpieza  = Category::firstOrCreate(['name' => 'Limpieza'], ['description' => 'Artículos de aseo']);
+        $bebidas   = Categoria::firstOrCreate(['nombre' => 'Bebidas'], ['descripcion' => 'Refrescos, agua y jugos']);
+        $snacks    = Categoria::firstOrCreate(['nombre' => 'Snacks'], ['descripcion' => 'Frituras y dulces']);
+        $abarrotes = Categoria::firstOrCreate(['nombre' => 'Abarrotes'], ['descripcion' => 'Productos básicos']);
+        $limpieza  = Categoria::firstOrCreate(['nombre' => 'Limpieza'], ['descripcion' => 'Artículos de aseo']);
 
         // Productos de ejemplo
-        $products = [
-            ['code' => 'BEB-001', 'name' => 'Coca-Cola 600ml',    'price' => 18.00, 'stock' => 48, 'category_id' => $bebidas->id],
-            ['code' => 'BEB-002', 'name' => 'Agua Ciel 1L',       'price' => 12.00, 'stock' => 60, 'category_id' => $bebidas->id],
-            ['code' => 'BEB-003', 'name' => 'Jugo Del Valle',     'price' => 15.50, 'stock' => 3,  'category_id' => $bebidas->id],
-            ['code' => 'SNK-001', 'name' => 'Sabritas Original',  'price' => 17.00, 'stock' => 30, 'category_id' => $snacks->id],
-            ['code' => 'SNK-002', 'name' => 'Doritos Nacho',      'price' => 19.00, 'stock' => 25, 'category_id' => $snacks->id],
-            ['code' => 'SNK-003', 'name' => 'Galletas Emperador', 'price' => 14.00, 'stock' => 0,  'category_id' => $snacks->id],
-            ['code' => 'ABA-001', 'name' => 'Arroz 1kg',          'price' => 28.00, 'stock' => 40, 'category_id' => $abarrotes->id],
-            ['code' => 'ABA-002', 'name' => 'Frijol 1kg',         'price' => 32.00, 'stock' => 35, 'category_id' => $abarrotes->id],
-            ['code' => 'ABA-003', 'name' => 'Aceite 1L',          'price' => 38.00, 'stock' => 5,  'category_id' => $abarrotes->id],
-            ['code' => 'LIM-001', 'name' => 'Jabón Zote',         'price' => 16.00, 'stock' => 22, 'category_id' => $limpieza->id],
-            ['code' => 'LIM-002', 'name' => 'Cloro 1L',           'price' => 24.00, 'stock' => 18, 'category_id' => $limpieza->id],
-            ['code' => 'LIM-003', 'name' => 'Papel Higiénico 4p', 'price' => 35.00, 'stock' => 27, 'category_id' => $limpieza->id],
+        $productos = [
+            ['codigo' => 'BEB-001', 'nombre' => 'Coca-Cola 600ml',    'precio' => 18.00, 'existencias' => 48, 'categoria_id' => $bebidas->id],
+            ['codigo' => 'BEB-002', 'nombre' => 'Agua Ciel 1L',       'precio' => 12.00, 'existencias' => 60, 'categoria_id' => $bebidas->id],
+            ['codigo' => 'BEB-003', 'nombre' => 'Jugo Del Valle',     'precio' => 15.50, 'existencias' => 3,  'categoria_id' => $bebidas->id],
+            ['codigo' => 'SNK-001', 'nombre' => 'Sabritas Original',  'precio' => 17.00, 'existencias' => 30, 'categoria_id' => $snacks->id],
+            ['codigo' => 'SNK-002', 'nombre' => 'Doritos Nacho',      'precio' => 19.00, 'existencias' => 25, 'categoria_id' => $snacks->id],
+            ['codigo' => 'SNK-003', 'nombre' => 'Galletas Emperador', 'precio' => 14.00, 'existencias' => 0,  'categoria_id' => $snacks->id],
+            ['codigo' => 'ABA-001', 'nombre' => 'Arroz 1kg',          'precio' => 28.00, 'existencias' => 40, 'categoria_id' => $abarrotes->id],
+            ['codigo' => 'ABA-002', 'nombre' => 'Frijol 1kg',         'precio' => 32.00, 'existencias' => 35, 'categoria_id' => $abarrotes->id],
+            ['codigo' => 'ABA-003', 'nombre' => 'Aceite 1L',          'precio' => 38.00, 'existencias' => 5,  'categoria_id' => $abarrotes->id],
+            ['codigo' => 'LIM-001', 'nombre' => 'Jabón Zote',         'precio' => 16.00, 'existencias' => 22, 'categoria_id' => $limpieza->id],
+            ['codigo' => 'LIM-002', 'nombre' => 'Cloro 1L',           'precio' => 24.00, 'existencias' => 18, 'categoria_id' => $limpieza->id],
+            ['codigo' => 'LIM-003', 'nombre' => 'Papel Higiénico 4p', 'precio' => 35.00, 'existencias' => 27, 'categoria_id' => $limpieza->id],
         ];
 
-        foreach ($products as $p) {
-            Product::updateOrCreate(['code' => $p['code']], $p);
+        foreach ($productos as $p) {
+            Producto::updateOrCreate(['codigo' => $p['codigo']], $p);
         }
     }
 }

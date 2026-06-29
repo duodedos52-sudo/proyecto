@@ -14,5 +14,5 @@ yarn-error.log
 /.vscode
 
 # Imágenes de productos subidas en runtime (se conserva la carpeta con .gitkeep)
-/public/uploads/products/*
-!/public/uploads/products/.gitkeep
+/public/uploads/productos/*
+!/public/uploads/productos/.gitkeep
