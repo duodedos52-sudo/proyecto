@@ -13,6 +13,15 @@ yarn-error.log
 /.idea
 /.vscode
 
-# Imágenes de productos subidas en runtime (se conserva la carpeta con .gitkeep)
-/public/uploads/productos/*
-!/public/uploads/productos/.gitkeep
+# Las fotos de los 40 productos de ejemplo SÍ se suben (son parte de la demo).
+# Solo se ignoran las imágenes que alguien suba de prueba desde el formulario
+# (se nombran "prod_xxxxx.ext" automáticamente).
+/public/uploads/productos/prod_*
+
+# Carpeta de trabajo local con fotos sin procesar; las finales ya viven en
+# public/uploads/productos. No se sube (puede contener archivos basura del navegador).
+/imagenes
+
+# Dump completo de la base de datos: puede contener datos de pruebas reales.
+# Se entrega aparte en el .zip, no se sube al repositorio público.
+/docs/pos_extra_COMPLETA.sql
