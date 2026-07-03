@@ -1,103 +1,119 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="760" viewBox="0 0 1100 760" font-family="-apple-system, Segoe UI, Roboto, sans-serif">
-  <rect width="1100" height="760" fill="#f5f5f7"/>
-  <text x="40" y="46" font-size="26" font-weight="700" fill="#1d1d1f">Diagrama Entidad–Relación · POS Extra</text>
-  <text x="40" y="72" font-size="14" fill="#6e6e73">Base de datos: pos_extra (MariaDB / MySQL)</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="720" viewBox="0 0 1180 720" font-family="Segoe UI, -apple-system, Roboto, sans-serif">
+  <rect width="1180" height="720" fill="#eef0f3"/>
+  <text x="40" y="46" font-size="26" font-weight="700" fill="#0a0c10">Diagrama Entidad–Relación · POS Extra</text>
+  <text x="40" y="72" font-size="14" fill="#5b6170">Base de datos: pos_extra (MariaDB / MySQL) — una sola tabla de cuentas para todos los roles</text>
 
   <style>
-    .ent { fill:#ffffff; stroke:#d2d2d7; stroke-width:1.5; }
-    .hdr { font-size:15px; font-weight:700; fill:#ffffff; }
-    .pk  { font-size:12.5px; font-weight:700; fill:#1d1d1f; }
-    .fk  { font-size:12.5px; fill:#0071e3; font-weight:600; }
-    .col { font-size:12.5px; fill:#3a3a3c; }
-    .rel { stroke:#8e8e93; stroke-width:1.6; fill:none; }
-    .card{ font-size:12px; fill:#6e6e73; }
+    .ent { fill:#ffffff; stroke:#c5cad3; stroke-width:1.5; }
+    .hdr { font-size:14px; font-weight:700; fill:#ffffff; }
+    .pk  { font-size:12px; font-weight:700; fill:#0f1115; }
+    .fk  { font-size:12px; fill:#1559ff; font-weight:600; }
+    .col { font-size:12px; fill:#3a3e47; }
+    .rel { stroke:#7b8190; stroke-width:1.6; fill:none; }
+    .card{ font-size:11.5px; fill:#5b6170; }
   </style>
 
-  <!-- USUARIOS -->
+  <!-- USUARIOS (unica tabla de cuentas: admin / empleado / cliente) -->
   <g>
-    <rect class="ent" x="60" y="120" width="220" height="120" rx="14"/>
-    <rect x="60" y="120" width="220" height="32" rx="14" fill="#5856d6"/>
-    <rect x="60" y="138" width="220" height="14" fill="#5856d6"/>
-    <text class="hdr" x="74" y="141">usuarios</text>
-    <text class="pk"  x="74" y="174">🔑 id  BIGINT PK</text>
-    <text class="col" x="74" y="194">nombre  VARCHAR</text>
-    <text class="col" x="74" y="214">email  VARCHAR UNIQUE</text>
-    <text class="col" x="74" y="234">contrasena  VARCHAR</text>
+    <rect class="ent" x="40" y="110" width="270" height="340" rx="4"/>
+    <rect x="40" y="110" width="270" height="32" fill="#0a0c10"/>
+    <rect x="40" y="139" width="270" height="3" fill="#1559ff"/>
+    <text class="hdr" x="54" y="131">usuarios</text>
+    <text class="pk"  x="54" y="166">PK id  BIGINT</text>
+    <text class="col" x="54" y="186">nombre  VARCHAR</text>
+    <text class="col" x="54" y="204">email  VARCHAR UNIQUE (nullable)</text>
+    <text class="col" x="54" y="222">telefono  VARCHAR (nullable)</text>
+    <text class="col" x="54" y="240">rol  ENUM(admin,empleado,cliente)</text>
+    <text class="col" x="54" y="258">contrasena  VARCHAR (nullable)</text>
+    <text class="col" x="54" y="276">email_verificado_en  TIMESTAMP</text>
+    <text class="col" x="54" y="294">codigo_verificacion  VARCHAR(6)</text>
+    <text class="col" x="54" y="312">codigo_expira_en  TIMESTAMP</text>
+    <text class="col" x="54" y="330">saldo  DECIMAL(10,2)</text>
+    <text class="col" x="54" y="348">limite_credito  DECIMAL(10,2)</text>
+    <text class="col" x="54" y="366">tarjeta_credito_activa  BOOLEAN</text>
+    <text class="col" x="54" y="384" font-style="italic" fill="#5b6170">(saldo/credito solo aplican si rol = cliente)</text>
   </g>
 
   <!-- CATEGORIAS -->
   <g>
-    <rect class="ent" x="60" y="430" width="220" height="104" rx="14"/>
-    <rect x="60" y="430" width="220" height="32" rx="14" fill="#34c759"/>
-    <rect x="60" y="448" width="220" height="14" fill="#34c759"/>
-    <text class="hdr" x="74" y="451">categorias</text>
-    <text class="pk"  x="74" y="484">🔑 id  BIGINT PK</text>
-    <text class="col" x="74" y="504">nombre  VARCHAR UNIQUE</text>
-    <text class="col" x="74" y="524">descripcion  VARCHAR</text>
+    <rect class="ent" x="40" y="510" width="220" height="100" rx="4"/>
+    <rect x="40" y="510" width="220" height="30" fill="#0a0c10"/>
+    <rect x="40" y="537" width="220" height="3" fill="#1559ff"/>
+    <text class="hdr" x="54" y="530">categorias</text>
+    <text class="pk"  x="54" y="562">PK id  BIGINT</text>
+    <text class="col" x="54" y="582">nombre  VARCHAR UNIQUE</text>
+    <text class="col" x="54" y="598">descripcion  VARCHAR</text>
   </g>
 
   <!-- PRODUCTOS -->
   <g>
-    <rect class="ent" x="430" y="380" width="240" height="204" rx="14"/>
-    <rect x="430" y="380" width="240" height="32" rx="14" fill="#0071e3"/>
-    <rect x="430" y="398" width="240" height="14" fill="#0071e3"/>
-    <text class="hdr" x="444" y="401">productos</text>
-    <text class="pk"  x="444" y="434">🔑 id  BIGINT PK</text>
-    <text class="col" x="444" y="454">codigo  VARCHAR UNIQUE</text>
-    <text class="col" x="444" y="474">nombre  VARCHAR</text>
-    <text class="col" x="444" y="494">descripcion  TEXT</text>
-    <text class="col" x="444" y="514">precio  DECIMAL(10,2)</text>
-    <text class="col" x="444" y="534">existencias  INT</text>
-    <text class="col" x="444" y="554">imagen  VARCHAR</text>
-    <text class="fk"  x="444" y="574">🔗 categoria_id  FK</text>
+    <rect class="ent" x="430" y="430" width="230" height="200" rx="4"/>
+    <rect x="430" y="430" width="230" height="30" fill="#0a0c10"/>
+    <rect x="430" y="457" width="230" height="3" fill="#1559ff"/>
+    <text class="hdr" x="444" y="450">productos</text>
+    <text class="pk"  x="444" y="482">PK id  BIGINT</text>
+    <text class="col" x="444" y="502">codigo  VARCHAR UNIQUE</text>
+    <text class="col" x="444" y="520">nombre  VARCHAR</text>
+    <text class="col" x="444" y="538">descripcion  TEXT</text>
+    <text class="col" x="444" y="556">precio  DECIMAL(10,2)</text>
+    <text class="col" x="444" y="574">existencias  INT</text>
+    <text class="col" x="444" y="592">imagen  VARCHAR</text>
+    <text class="fk"  x="444" y="610">FK categoria_id</text>
   </g>
 
   <!-- VENTAS -->
   <g>
-    <rect class="ent" x="820" y="120" width="240" height="184" rx="14"/>
-    <rect x="820" y="120" width="240" height="32" rx="14" fill="#ff9f0a"/>
-    <rect x="820" y="138" width="240" height="14" fill="#ff9f0a"/>
-    <text class="hdr" x="834" y="141">ventas</text>
-    <text class="pk"  x="834" y="174">🔑 id  BIGINT PK</text>
-    <text class="col" x="834" y="194">folio  VARCHAR UNIQUE</text>
-    <text class="fk"  x="834" y="214">🔗 usuario_id  FK</text>
-    <text class="col" x="834" y="234">cliente  VARCHAR</text>
-    <text class="col" x="834" y="254">subtotal / impuesto / total</text>
-    <text class="col" x="834" y="274">metodo_pago  VARCHAR</text>
-    <text class="col" x="834" y="294">created_at  TIMESTAMP</text>
+    <rect class="ent" x="820" y="80" width="250" height="240" rx="4"/>
+    <rect x="820" y="80" width="250" height="32" fill="#0a0c10"/>
+    <rect x="820" y="109" width="250" height="3" fill="#1559ff"/>
+    <text class="hdr" x="834" y="101">ventas</text>
+    <text class="pk"  x="834" y="134">PK id  BIGINT</text>
+    <text class="col" x="834" y="152">folio  VARCHAR UNIQUE</text>
+    <text class="fk"  x="834" y="170">FK usuario_id  →  usuarios.id</text>
+    <text class="fk"  x="834" y="188">FK cliente_id  →  usuarios.id (nullable)</text>
+    <text class="col" x="834" y="206">cliente  VARCHAR</text>
+    <text class="col" x="834" y="224">subtotal / impuesto / total</text>
+    <text class="col" x="834" y="242">metodo_pago  VARCHAR</text>
+    <text class="col" x="834" y="258">  (Efectivo/Tarjeta/Transferencia/Saldo)</text>
+    <text class="col" x="834" y="280">created_at  TIMESTAMP</text>
+    <text class="col" x="834" y="298" font-style="italic" fill="#5b6170">usuario_id = quien cobra · cliente_id = quien paga</text>
   </g>
 
   <!-- DETALLE_VENTAS -->
   <g>
-    <rect class="ent" x="820" y="420" width="240" height="184" rx="14"/>
-    <rect x="820" y="420" width="240" height="32" rx="14" fill="#ff3b30"/>
-    <rect x="820" y="438" width="240" height="14" fill="#ff3b30"/>
-    <text class="hdr" x="834" y="441">detalle_ventas</text>
-    <text class="pk"  x="834" y="474">🔑 id  BIGINT PK</text>
-    <text class="fk"  x="834" y="494">🔗 venta_id  FK</text>
-    <text class="fk"  x="834" y="514">🔗 producto_id  FK</text>
-    <text class="col" x="834" y="534">nombre_producto  VARCHAR</text>
-    <text class="col" x="834" y="554">cantidad  INT</text>
-    <text class="col" x="834" y="574">precio_unitario  DECIMAL</text>
-    <text class="col" x="834" y="594">subtotal  DECIMAL</text>
+    <rect class="ent" x="820" y="400" width="250" height="184" rx="4"/>
+    <rect x="820" y="400" width="250" height="30" fill="#0a0c10"/>
+    <rect x="820" y="427" width="250" height="3" fill="#1559ff"/>
+    <text class="hdr" x="834" y="420">detalle_ventas</text>
+    <text class="pk"  x="834" y="452">PK id  BIGINT</text>
+    <text class="fk"  x="834" y="470">FK venta_id</text>
+    <text class="fk"  x="834" y="488">FK producto_id</text>
+    <text class="col" x="834" y="506">nombre_producto  VARCHAR</text>
+    <text class="col" x="834" y="524">cantidad  INT</text>
+    <text class="col" x="834" y="542">precio_unitario  DECIMAL</text>
+    <text class="col" x="834" y="560">subtotal  DECIMAL</text>
   </g>
 
   <!-- Relaciones -->
-  <path class="rel" d="M280 175 C 520 175, 600 175, 820 200"/>
-  <text class="card" x="300" y="166">1</text>
-  <text class="card" x="788" y="196">N</text>
+  <path class="rel" d="M310 190 C 550 190, 680 165, 820 175"/>
+  <text class="card" x="330" y="181">1</text>
+  <text class="card" x="788" y="171">N</text>
 
-  <path class="rel" d="M280 488 C 340 500, 380 540, 430 560"/>
-  <text class="card" x="296" y="498">1</text>
-  <text class="card" x="405" y="556">N</text>
+  <path class="rel" d="M310 260 C 550 320, 700 260, 820 200"/>
+  <text class="card" x="330" y="251">1</text>
+  <text class="card" x="788" y="206">N</text>
 
-  <path class="rel" d="M940 304 L 940 420"/>
-  <text class="card" x="948" y="324">1</text>
-  <text class="card" x="948" y="412">N</text>
+  <path class="rel" d="M260 560 C 330 560, 380 580, 430 555"/>
+  <text class="card" x="276" y="570">1</text>
+  <text class="card" x="406" y="551">N</text>
 
-  <path class="rel" d="M670 470 C 740 470, 770 500, 820 505"/>
-  <text class="card" x="690" y="462">1</text>
-  <text class="card" x="800" y="503">N</text>
+  <path class="rel" d="M945 320 L 945 400"/>
+  <text class="card" x="953" y="340">1</text>
+  <text class="card" x="953" y="392">N</text>
 
-  <text x="40" y="730" font-size="13" fill="#6e6e73">Relaciones:  usuarios 1–N ventas   ·   categorias 1–N productos   ·   ventas 1–N detalle_ventas   ·   productos 1–N detalle_ventas</text>
+  <path class="rel" d="M660 510 C 740 510, 780 530, 820 520"/>
+  <text class="card" x="680" y="502">1</text>
+  <text class="card" x="798" y="516">N</text>
+
+  <text x="40" y="690" font-size="12.5px" fill="#5b6170">Relaciones:  usuarios 1–N ventas (como cajero)  ·  usuarios 1–N ventas (como cliente, vía cliente_id)  ·  categorias 1–N productos  ·  ventas 1–N detalle_ventas  ·  productos 1–N detalle_ventas</text>
 </svg>

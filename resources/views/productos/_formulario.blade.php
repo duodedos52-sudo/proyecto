@@ -35,8 +35,8 @@
     <div class="field full">
         <label>Imagen del producto</label>
         <label class="dropzone" for="imagen" id="dropzone">
-            <div class="ph-icon">🖼️</div>
-            <div id="dz-texto">Haz clic para subir una imagen (JPG, PNG, WEBP · máx 4 MB)</div>
+            <x-icono n="imagen" />
+            <span id="dz-texto">Haz clic para subir una imagen (JPG, PNG, WEBP · máx 4 MB)</span>
             <img id="vista-previa" class="preview" alt="">
         </label>
         <input type="file" id="imagen" name="imagen" accept="image/*" style="display:none;">

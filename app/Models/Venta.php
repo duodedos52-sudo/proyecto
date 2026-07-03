@@ -12,7 +12,7 @@ class Venta extends Model
     protected $table = 'ventas';
 
     protected $fillable = [
-        'folio', 'usuario_id', 'cliente', 'subtotal', 'impuesto', 'total', 'metodo_pago',
+        'folio', 'usuario_id', 'cliente_id', 'cliente', 'subtotal', 'impuesto', 'total', 'metodo_pago',
     ];
 
     protected $casts = [
@@ -29,5 +29,11 @@ class Venta extends Model
     public function usuario()
     {
         return $this->belongsTo(Usuario::class, 'usuario_id');
+    }
+
+    /** Cuenta de cliente ligada a la venta (distinto de la columna "cliente", que guarda el nombre en texto). */
+    public function clienteCuenta()
+    {
+        return $this->belongsTo(Usuario::class, 'cliente_id');
     }
 }

@@ -8,21 +8,33 @@ use Illuminate\Http\Request;
 
 class ProductoController extends Controller
 {
-    /** Consulta de productos (con buscador). */
+    /** Consulta de productos (con buscador, filtro por categoría y orden). */
     public function indice(Request $solicitud)
     {
-        $busqueda = trim((string) $solicitud->get('q'));
+        $busqueda    = trim((string) $solicitud->get('q'));
+        $categoriaId = $solicitud->get('categoria_id');
+        $orden       = $solicitud->get('orden', 'recientes');
 
         $productos = Producto::with('categoria')
             ->when($busqueda, function ($consulta) use ($busqueda) {
-                $consulta->where('nombre', 'like', "%{$busqueda}%")
-                    ->orWhere('codigo', 'like', "%{$busqueda}%");
+                $consulta->where(function ($q) use ($busqueda) {
+                    $q->where('nombre', 'like', "%{$busqueda}%")
+                        ->orWhere('codigo', 'like', "%{$busqueda}%");
+                });
             })
-            ->latest()
+            ->when($categoriaId, function ($consulta) use ($categoriaId) {
+                $consulta->where('categoria_id', $categoriaId);
+            })
+            ->when($orden === 'precio_asc',  fn ($c) => $c->orderBy('precio', 'asc'))
+            ->when($orden === 'precio_desc', fn ($c) => $c->orderBy('precio', 'desc'))
+            ->when($orden === 'nombre',      fn ($c) => $c->orderBy('nombre', 'asc'))
+            ->when($orden === 'recientes',   fn ($c) => $c->latest())
             ->paginate(10)
             ->withQueryString();
 
-        return view('productos.lista', compact('productos', 'busqueda'));
+        $categorias = Categoria::orderBy('nombre')->get();
+
+        return view('productos.lista', compact('productos', 'busqueda', 'categoriaId', 'orden', 'categorias'));
     }
 
     /** Formulario para agregar producto. */
@@ -113,8 +125,16 @@ class ProductoController extends Controller
             mkdir($carpeta, 0755, true);
         }
 
-        $nombreArchivo = uniqid('prod_') . '.' . $archivo->getClientOriginalExtension();
-        $archivo->move($carpeta, $nombreArchivo);
+        // La extensión se toma del tipo MIME real del archivo (ya validado por la
+        // regla "mimes"), no del nombre que envía el navegador, para no confiar
+        // en un dato que el cliente podría falsificar.
+        $extension = $archivo->extension() ?: $archivo->getClientOriginalExtension();
+        $nombreArchivo = uniqid('prod_') . '.' . $extension;
+
+        // No usamos $archivo->move() porque Symfony comprueba is_writable() antes de
+        // escribir, y esa función reporta "false" en carpetas sincronizadas con OneDrive
+        // aunque la escritura real funcione. copy() evita esa comprobación rota.
+        copy($archivo->getRealPath(), $carpeta . DIRECTORY_SEPARATOR . $nombreArchivo);
 
         return 'uploads/productos/' . $nombreArchivo;
     }

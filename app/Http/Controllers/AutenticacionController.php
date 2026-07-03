@@ -23,14 +23,26 @@ class AutenticacionController extends Controller
             'password.required' => 'La contraseña es obligatoria.',
         ]);
 
-        if (Auth::attempt($credenciales, $solicitud->boolean('recordar'))) {
-            $solicitud->session()->regenerate();
-            return redirect()->intended(route('panel'));
+        if (! Auth::attempt($credenciales, $solicitud->boolean('recordar'))) {
+            return back()
+                ->withInput($solicitud->only('email'))
+                ->withErrors(['email' => 'Las credenciales no coinciden con nuestros registros.']);
         }
 
-        return back()
-            ->withInput($solicitud->only('email'))
-            ->withErrors(['email' => 'Las credenciales no coinciden con nuestros registros.']);
+        $usuario = Auth::user();
+
+        if ($usuario->esCliente() && ! $usuario->correoVerificado()) {
+            Auth::logout();
+            $solicitud->session()->put('verificacion_id', $usuario->id);
+            return redirect()->route('verificar-correo')
+                ->with('error', 'Primero debes verificar tu correo. Te reenviamos un código si lo necesitas.');
+        }
+
+        $solicitud->session()->regenerate();
+
+        $destino = $usuario->esCliente() ? route('clientes-portal.panel') : route('panel');
+
+        return redirect()->intended($destino);
     }
 
     public function salir(Request $solicitud)
