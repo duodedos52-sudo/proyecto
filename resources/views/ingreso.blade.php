@@ -45,9 +45,6 @@
             </form>
 
             <div class="demo-note">
-                Acceso de prueba (staff) · <b>admin@pos.com</b> / <b>password</b>
-            </div>
-            <div class="demo-note mt">
                 ¿No tienes cuenta? <a href="{{ route('registro') }}">Regístrate</a> aquí.
             </div>
         </div>
